@@ -17,7 +17,7 @@ class PostController extends Controller
         // return Post::all();
         // return PostResource::collection(Post::all());
         /**
-         * Returned with eager loading => to increase the performance
+         * Returned with (eager loading) => to increase the performance
          */
         return PostResource::collection(Post::with('user')->get());
     }
@@ -67,6 +67,7 @@ class PostController extends Controller
      */
     public function destroy(Post $post)
     {
-        //
+        $post->delete();
+        return response()->json(['The post has been deleted with success'], 200);
     }
 }
