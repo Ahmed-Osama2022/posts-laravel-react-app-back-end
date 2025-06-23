@@ -15,7 +15,11 @@ class PostController extends Controller
     public function index()
     {
         // return Post::all();
-        return PostResource::collection(Post::all());
+        // return PostResource::collection(Post::all());
+        /**
+         * Returned with eager loading => to increase the performance
+         */
+        return PostResource::collection(Post::with('user')->get());
     }
 
     /**
