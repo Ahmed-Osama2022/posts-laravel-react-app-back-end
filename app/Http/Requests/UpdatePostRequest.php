@@ -3,6 +3,8 @@
 namespace App\Http\Requests;
 
 use Illuminate\Foundation\Http\FormRequest;
+use Illuminate\Http\Exceptions\HttpResponseException;
+use Illuminate\Contracts\Validation\Validator;
 
 class UpdatePostRequest extends FormRequest
 {
@@ -25,5 +27,18 @@ class UpdatePostRequest extends FormRequest
             'title' => 'required|min:3',
             'description' => 'required|min:8'
         ];
+    }
+
+    /**
+     * When validation fails, the correct HTTP status code to return is:
+     * "422" Unprocessable Entity
+     */
+    protected function failedValidation(Validator $validator)
+    {
+        throw new HttpResponseException(response()->json([
+            // 'success'   => false,
+            // 'message'   => 'Validation errors',
+            'data'      => $validator->errors()
+        ], 422));
     }
 }

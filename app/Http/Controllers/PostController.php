@@ -66,19 +66,23 @@ class PostController extends Controller
     /**
      * Show the form for editing the specified resource.
      */
-    public function edit(Post $post)
-    {
-        //
-    }
+    // public function edit(Post $post)
+    // {
+    //     //
+    // }
 
     /**
      * Update the specified resource in storage.
      */
     public function update(UpdatePostRequest $request, Post $post)
     {
-        // dd($post);
-        // return $post;
-        // $validated = $request->safe()->only(['title', 'description']);
+        $validated = $request->safe()->only(['title', 'description']);
+        $post_updated = $post->update($validated);
+
+        return response()->json([
+            'message' => 'The post has been updated with success',
+            'data' => $post_updated
+        ], 200);
     }
 
     /**
