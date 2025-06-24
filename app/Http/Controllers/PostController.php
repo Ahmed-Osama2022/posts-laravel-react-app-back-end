@@ -6,6 +6,8 @@ use App\Http\Requests\StorePostRequest;
 use App\Http\Requests\UpdatePostRequest;
 use App\Http\Resources\PostResource;
 use App\Models\Post;
+use App\Models\User;
+use Illuminate\Support\Facades\Auth;
 
 class PostController extends Controller
 {
@@ -35,7 +37,22 @@ class PostController extends Controller
      */
     public function store(StorePostRequest $request)
     {
-        //
+        // TEST:
+        // return $request;
+        // return response()->json([
+        // 'validated' => $request->validated()
+        // ]);
+        // Later when creating a new post with a rela login system
+        // $post_new = Auth::user()->posts()->create($validated);
+        $validated = $request->safe()->only(['title', 'description']);
+
+        // FOR TEST; and It's fake;
+        $post_new = User::find(2)->posts()->create($validated);
+
+        return response()->json([
+            'message' => 'The post has been created with success',
+            'data' => $post_new
+        ], 200);
     }
 
     /**
@@ -43,7 +60,7 @@ class PostController extends Controller
      */
     public function show(Post $post)
     {
-        //
+        return $post;
     }
 
     /**
@@ -59,7 +76,9 @@ class PostController extends Controller
      */
     public function update(UpdatePostRequest $request, Post $post)
     {
-        //
+        // dd($post);
+        // return $post;
+        // $validated = $request->safe()->only(['title', 'description']);
     }
 
     /**

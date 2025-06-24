@@ -3,6 +3,8 @@
 namespace App\Http\Requests;
 
 use Illuminate\Foundation\Http\FormRequest;
+use Illuminate\Http\Exceptions\HttpResponseException;
+use Illuminate\Contracts\Validation\Validator;
 
 class StorePostRequest extends FormRequest
 {
@@ -11,7 +13,7 @@ class StorePostRequest extends FormRequest
      */
     public function authorize(): bool
     {
-        return false;
+        return true;
     }
 
     /**
@@ -19,10 +21,32 @@ class StorePostRequest extends FormRequest
      *
      * @return array<string, \Illuminate\Contracts\Validation\ValidationRule|array<mixed>|string>
      */
+
+    protected function failedValidation(Validator $validator)
+    {
+        throw new HttpResponseException(response()->json([
+            'success'   => false,
+            'message'   => 'Validation errors',
+            'data'      => $validator->errors()
+
+        ]));
+    }
+
     public function rules(): array
     {
         return [
-            //
+            'title' => 'required|min:3',
+            'description' => 'required|min:4'
         ];
     }
+    /**
+     * Override the messages
+     */
+    // public function messages()
+    // {
+    //     return [
+    //         'title.required' => 'Title is required',
+    //         'body.required' => 'Body is required'
+    //     ];
+    // }
 }

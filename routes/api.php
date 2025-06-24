@@ -23,4 +23,5 @@ Route::middleware('auth:sanctum')->get('/user', function (Request $request) {
 // Route::get('/posts', ([PostController::class, 'destroy']));
 
 
-Route::resource('/posts', PostController::class);
+// Route::resource('/posts', PostController::class);
+Route::apiResource('/posts', PostController::class);
